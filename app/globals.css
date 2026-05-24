@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-clm-light text-clm-dark;
+}
+
+.btn-clm {
+  @apply bg-clm-red text-white px-6 py-2 font-semibold hover:bg-red-900;
+}

@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  nombre        String
+  apellidos     String
+  rol           Rol       @default(PROFESOR)
+  activo        Boolean   @default(true)
+  emailVerified DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  fichajes      Fichaje[]
+  @@index([email])
+}
+
+model Fichaje {
+  id          String     @id @default(cuid())
+  usuarioId   String
+  usuario     Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  entrada     DateTime   @default(now())
+  salida      DateTime?
+  categoria   Categoria
+  descripcion String?    @db.Text
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  @@index([usuarioId])
+}
+
+enum Rol {
+  PROFESOR
+  ADMIN
+  DIRECCION
+}
+
+enum Categoria {
+  DOCENCIA
+  SUSTITUCION
+  PRUEBA_NIVEL
+  VIGILANCIA_EXAMEN
+}
